@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .nav {
+            background-color: #e9ecef;
+            padding: 10px 20px;
+            text-align: right;
+        }
+
+        .nav a {
+            color: #007bff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            flex: 1;
+        }
+
+        .user-section {
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            color: #343a40;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+
+        th {
+            background-color: #343a40;
+            color: white;
+        }
+
+        .footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            th {
+                display: none;
+            }
+
+            td {
+                position: relative;
+                padding-left: 50%;
+                text-align: left;
+            }
+
+            td:before {
+                position: absolute;
+                top: 12px;
+                left: 15px;
+                width: 45%;
+                white-space: nowrap;
+                font-weight: bold;
+            }
+
+            td:nth-of-type(1):before { content: "Package ID"; }
+            td:nth-of-type(2):before { content: "In Punch"; }
+            td:nth-of-type(3):before { content: "Out Punch"; }
+            td:nth-of-type(4):before { content: "In Secret Key"; }
+            td:nth-of-type(5):before { content: "Out Secret Key"; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Admin Dashboard</h2>
+    </div>
+
+    <div class="nav">
+        <a href="/admin/send_package">Send Package</a>
+        <a href="/admin/add_user">Add User</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="container">
+        {% for user, rows in data.items() %}
+            <div class="user-section">
+                <h3>User: {{ user }}</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Package ID</th>
+                            <th>In Punch</th>
+                            <th>Out Punch</th>
+                            <th>In Secret Key</th>
+                            <th>Out Secret Key</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td>{{ row[0] }}</td>
+                                <td>{{ row[1] }}</td>
+                                <td>{{ row[2] }}</td>
+                                <td>{{ row[3] }}</td>
+                                <td>{{ row[4] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        &copy; {{ year }} PDA Track Management System
+    </div>
+</body>
+</html>
